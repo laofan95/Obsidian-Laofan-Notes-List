@@ -1,0 +1,5 @@
+data.json
+laofan-cache.json*
+*.bak
+.env*
+*.zip

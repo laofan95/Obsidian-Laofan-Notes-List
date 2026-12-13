@@ -1,867 +1,3619 @@
-/* Laofan Notes List 样式 - 现代化扁平化设计 */
+/* ============================================================
+   Laofan Notes List - 浅色主题现代化设计 v2
+   ============================================================ */
+
+/* ---- 主容器 ---- */
 .laofan-notes-list-container {
     padding: 0;
     height: 100%;
     display: flex;
     flex-direction: column;
-    background-color: var(--background-primary);
-}
-
-/* 手机端样式调整 */
-@media (max-width: 768px) {
-    /* 隐藏标题栏 */
-    .laofan-header-container {
-        display: none !important;
-    }
-    
-    /* 调整搜索框容器，为新建笔记按钮留出空间 */
-    .laofan-search-container {
-        justify-content: space-between;
-        gap: 8px;
-        padding: 4px;
-        top: 0;
-        width: 100%;
-    }
-    
-    /* 调整搜索框内部容器宽度和高度，为新建按钮留出空间 */
-    .laofan-search-inner {
-        width: calc(100% - 40px);
-        height: 32px;
-        max-width: none;
-    }
-    
-    /* 减小搜索输入框内边距，降低搜索框高度 */
-    .laofan-search-input {
-        padding: 6px 12px;
-        font-size: 13px;
-    }
-    
-    /* 调整新建笔记按钮位置到搜索框右边 */
-    .laofan-new-note-btn {
-        position: static;
-        width: 32px;
-        height: 32px;
-        margin: 0;
-        z-index: 10;
-    }
-    
-    /* 减小分类标签容器的边距和内边距 */
-    .laofan-category-container {
-        padding: 2px 4px 0;
-        gap: 6px;
-        margin: 0;
-        width: 100%;
-    }
-    
-    /* 减小分类标签按钮内边距 */
-    .laofan-category-btn {
-        padding: 2px 6px;
-        font-size: 13px;
-    }
-    
-    /* 笔记列表容器占满宽度 */
-    .laofan-notes-list {
-        width: 100%;
-    }
-    
-    /* 减小笔记项的边距和内边距，缩小右边距 */
-    .laofan-note-item {
-        padding: 8px 6px 8px 20px;
-        margin: 2px 0px 2px 4px;
-        width: calc(100% - 4px);
-        max-width: none;
-    }
-    
-    /* 减小笔记标题字体大小 */
-    .laofan-note-title {
-        font-size: 14px;
-        margin-bottom: 2px;
-        max-width: calc(100% - 50px);
-    }
-    
-    /* 减小笔记内容预览字体大小和边距 */
-    .laofan-note-content {
-        font-size: 12px;
-        margin-bottom: 6px;
-        max-width: calc(100% - 50px);
-    }
-    
-    /* 减小笔记底部信息栏字体大小 */
-    .laofan-note-info-bar {
-        font-size: 11px;
-        margin-top: 6px;
-    }
-    
-    /* 减小加载更多按钮的边距和内边距 */
-    .laofan-load-more-btn {
-        padding: 8px;
-        margin: 4px 0px 4px 4px;
-        font-size: 13px;
-        width: calc(100% - 4px);
-        max-width: none;
-    }
-    
-    /* 调整缩略图容器位置 */
-    .laofan-note-thumbnail {
-        width: 45px;
-        height: 45px;
-        right: -5px;
-    }
-}
-
-/* 标题栏 */
-.laofan-header-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 10px 0px;
-    background-color: var(--background-primary);
-    border-bottom: 1px solid var(--background-modifier-border);
+    background-color: #f7f8fa;
     position: relative;
-    top: -13px;
+    box-sizing: border-box;
+}
+/* 重置 Obsidian 视图容器的内边距 */
+.view-content:has(.laofan-notes-list-container) {
+    padding: 0;
 }
 
-.laofan-header-title {
-    font-size: 18px;
-    font-weight: 500;
-    color: var(--text-normal);
-    margin: 0;
-    text-align: center;
-    flex: 1;
-}
-
-.laofan-new-note-btn {
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    padding: 6px;
-    border-radius: 4px;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    position: absolute;
-    right: 16px;
-}
-
-.laofan-new-note-btn svg {
-    width: 20px;
-    height: 20px;
-}
-
-.laofan-new-note-btn:hover {
-    background-color: var(--background-modifier-hover);
-}
-
-/* 筛选标签关闭按钮 */
-.laofan-filter-tag-close {
-    margin-left: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: bold;
-    line-height: 1;
-    opacity: 0.7;
-    transition: opacity 0.2s ease;
-}
-
-.laofan-filter-tag-close:hover {
-    opacity: 1;
-}
-
-/* 搜索框容器 - 左对齐 */
+/* ---- 搜索框 ---- */
 .laofan-search-container {
     position: relative;
-    padding: 6px 4px 4px 4px;
-    background-color: var(--background-primary);
-    border-bottom: none;
+    padding: 7px;
+    background-color: #ffffff;
     display: flex;
-    justify-content: space-between;
     align-items: center;
     width: 100%;
-    gap: 8px;
-    top: 0;
+    gap: 6px;
+    border-bottom: none;
 }
-
-/* 搜索框内部容器 - 模拟输入框边框 */
 .laofan-search-inner {
     display: flex;
     align-items: center;
-    width: calc(100% - 16px);
-    max-width: 600px;
-    background-color: var(--background-primary);
-    border: 1px solid #58A5F5;
-    border-radius: 18px;
+    flex: 1;
+    min-width: 0;
+    max-width: 550px;
+    background-color: #ffffff;
+    border: 1.5px solid #e2e6ee;
+    border-radius: 10px;
     overflow: hidden;
-    transition: all 0.2s ease;
-    box-shadow: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
-
-/* 搜索框内部容器聚焦状态 - 更细的边框 */
 .laofan-search-inner:focus-within {
-    border-color: #58A5F5;
-    box-shadow: none;
+    border-color: #5b8def;
+    box-shadow: 0 0 0 3px rgba(91,141,239,0.12), 0 1px 3px rgba(0,0,0,0.04);
+}
+.laofan-search-input {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    color: #1f2328;
+    font-size: 13px;
+    outline: none;
+    flex: 1;
+    min-width: 0;
+}
+.laofan-search-input::placeholder {
+    color: #a0a8b6;
+    font-size: 13px;
 }
 
-/* 筛选标签容器 - 搜索框内部左侧，减少右侧间距 */
+/* 筛选标签 */
 .laofan-filter-tags-container {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 0 4px 0 1px;
-    margin: 0;
+    gap: 4px;
+    padding: 0 0 0 8px;
     flex-shrink: 0;
-    height: 100%;
-    background-color: transparent;
-    border: none;
-    border-radius: 0;
-    overflow: visible;
 }
-
-/* 筛选标签 - 半透明紫色背景 */
 .laofan-filter-tag {
     display: inline-flex;
     align-items: center;
-    background-color: rgba(132, 93, 235, 0.15);
-    color: var(--text-accent);
-    padding: 4px 12px;
-    border-radius: 16px;
-    font-size: 14px;
-    margin: 0;
+    background-color: rgba(91,141,239,0.1);
+    color: #3b6fd4;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
     flex-shrink: 0;
-    pointer-events: auto;
-    backdrop-filter: blur(2px);
-    border: none;
+    min-height: 40px;
+}
+.laofan-filter-tag-close {
+    margin-left: 4px;
+    cursor: pointer;
+    opacity: 0.6;
+}
+.laofan-filter-tag-close:hover { opacity: 1; }
+
+/* ---- 新建按钮 ---- */
+.laofan-new-note-btn {
+    border-radius: 10px;
+    border: 1.5px solid #e2e6ee;
+    width: 34px;
+    height: 34px;
+    background-color: #ffffff;
+    color: #5b8def;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.laofan-new-note-btn:hover {
+    background-color: #5b8def;
+    color: #ffffff;
+    border-color: #5b8def;
+    box-shadow: 0 2px 8px rgba(91,141,239,0.25);
 }
 
-/* 搜索输入框 - 无边框，与标签融合 */
-.laofan-search-input {
-    padding: 8px 16px;
-    border: none;
-    border-radius: 0;
-    background-color: transparent;
-    color: var(--text-normal);
-    font-size: 14px;
-    outline: none;
-    text-align: left;
-    box-shadow: none;
-    backdrop-filter: none;
-    width: auto;
-    max-width: none;
-    min-width: 0;
-    margin: 0;
-    flex: 1;
+/* ---- 排序按钮 ---- */
+.laofan-sort-btn {
+    border-radius: 10px;
+    border: 1.5px solid #e2e6ee;
+    width: 34px;
+    height: 34px;
+    background-color: #ffffff;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.laofan-sort-btn:hover {
+    background-color: #f0f4ff;
+    color: #5b8def;
+    border-color: #5b8def;
 }
 
-/* 搜索输入框占位符 - 初始居中，聚焦或有内容时左对齐 */
-.laofan-search-input::placeholder {
-    text-align: center;
-    color: var(--text-muted);
-    transition: text-align 0.2s ease;
+/* ---- 状态栏 ---- */
+.laofan-status-bar {
+    font-size: 12px;
+    opacity: 0.6;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+.laofan-status-bar:hover {
+    opacity: 1;
+    background-color: var(--background-modifier-hover);
+    color: var(--text-accent);
 }
 
-/* 搜索输入框有焦点时，占位符左对齐 */
-.laofan-search-input:focus::placeholder {
-    text-align: left;
-}
-
-/* 搜索输入框焦点样式 - 移除边框和阴影，由父容器处理 */
-.laofan-search-input:focus {
-    border-color: transparent;
-    box-shadow: none;
-}
-
-/* 当有筛选标签时，搜索输入框样式保持不变 */
-.laofan-filter-tags-container:not(:empty) + .laofan-search-input {
-    border-radius: 0;
-    border-left: none;
-    width: auto;
-    max-width: none;
-}
-
-/* 当有筛选标签时，搜索输入框焦点样式 - 由父容器处理 */
-.laofan-filter-tags-container:not(:empty) + .laofan-search-input:focus {
-    border-left: none;
-    box-shadow: none;
-}
-
-/* 分类标签容器 - 更紧凑设计 */
+/* ---- 分类标签栏 ---- */
 .laofan-category-container {
     display: flex;
-    padding: 2px 4px 0px;
-    gap: 9px;
-    background-color: var(--background-primary);
-    border-bottom: none;
-    overflow-x: auto;
-    white-space: nowrap;
-    position: relative;
-    justify-content: flex-start;
-    max-width: 100%;
-    margin: 2px 0 -11px 0;
-    width: 100%;
+    gap: 3px;
+    padding-top: 0px;
+    padding-bottom: 6px;
+    padding-left: 6px;
+    padding-right: 6px;
+    background-color: #ffffff;
     flex-wrap: nowrap;
-    top: -15px;
+    overflow-x: auto;
+    border-bottom: 1px solid #eef0f5;
 }
-
-/* 分类按钮 - 简化设计，仅保留蓝色文字 */
+.laofan-category-container::-webkit-scrollbar { height: 0; }
 .laofan-category-btn {
-    padding: 2px 8px;
-    border: none;
-    background: transparent;
-    color: var(--text-accent);
-    font-size: 14px;
-    cursor: pointer;
-    border-radius: 0;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-    box-shadow: none !important;
-    backdrop-filter: none;
-    margin: 0;
-}
-
-.laofan-category-btn:hover {
-    background-color: transparent;
-    color: var(--text-accent-hover);
-    box-shadow: none !important;
-}
-
-.laofan-category-btn.active {
-    background-color: var(--background-modifier-active-hover);
-    color: var(--text-normal);
-    border: none;
-    font-weight: normal;
-    box-shadow: none !important;
-}
-
-/* 下拉按钮 - 简化设计 */
-.laofan-dropdown-btn {
-    padding: 2px 8px;
-    border: none;
-    background: transparent;
-    color: var(--text-accent);
+    padding: 4px 10px;
+    border-radius: 14px;
+    border: 1.5px solid #e8ebf0;
+    background-color: #ffffff;
+    color: #5a6270;
     font-size: 12px;
     cursor: pointer;
-    border-radius: 0;
-    transition: all 0.2s ease;
     white-space: nowrap;
-    margin-left: 0;
-    box-shadow: none !important;
-    backdrop-filter: none;
+    transition: all 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+.laofan-category-btn:hover {
+    background-color: #eef3ff;
+    border-color: #5b8def;
+    color: #3b6fd4;
+    box-shadow: 0 2px 6px rgba(91,141,239,0.1);
+}
+.laofan-category-btn.active {
+    background: linear-gradient(135deg, #5b8def, #7ba4f5);
+    color: #ffffff;
+    border-color: transparent;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(91,141,239,0.3);
+}
+.laofan-dropdown-btn {
+    padding: 5px 8px;
+    border-radius: 8px;
+    border: 1.5px solid #e8ebf0;
+    background-color: #ffffff;
+    color: #5a6270;
+    font-size: 12px;
+    cursor: pointer;
+}
+.laofan-dropdown-btn:hover {
+    background-color: #eef1f7;
+    border-color: #5b8def;
 }
 
-/* 标签下拉菜单 - 现代化扁平化设计 */
-.laofan-tag-dropdown {
-    position: absolute;
-    background-color: var(--background-primary);
+/* ---- 笔记列表 ---- */
+.laofan-notes-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-top: 6px;
+    padding-bottom: 9px;
+    padding-left: 10px;
+    padding-right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* ---- HTML 文件列表 ---- */
+.view-content:has(.laofan-html-list-view),
+.view-content:has(.laofan-html-preview-frame) {
+    padding: 0;
+}
+
+.laofan-html-list-view {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 8px;
+    padding: 8px;
+}
+
+.laofan-html-list-view > input {
+    flex: none;
+    width: 100%;
+}
+
+.laofan-html-list-results {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 6px;
+    overflow-y: auto;
+    min-height: 0;
+    padding: 2px;
+}
+
+.laofan-html-list-results .laofan-html-list-row {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    text-align: left;
+    padding: 8px 10px;
+    background: var(--background-primary);
     border: 1px solid var(--background-modifier-border);
     border-radius: 8px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-    max-height: 800px;
-    min-height: auto;
-    overflow-y: auto;
-    z-index: 1000;
-    padding: 12px;
-    backdrop-filter: none;
+    box-shadow: none;
 }
 
-/* 类型标题和折叠按钮容器 */
+button.laofan-html-list-row:hover {
+    background: var(--background-modifier-hover);
+}
+
+.laofan-html-list-results .laofan-html-list-row[aria-current="true"] {
+    background: var(--background-modifier-active-hover, var(--background-modifier-hover));
+    border-color: var(--interactive-accent);
+    box-shadow: inset 3px 0 var(--interactive-accent);
+}
+
+.laofan-html-list-name,
+.laofan-html-list-path {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.laofan-html-list-name {
+    color: var(--text-normal);
+    font-weight: 600;
+}
+
+.laofan-html-list-path,
+.laofan-html-list-empty {
+    color: var(--text-muted);
+    font-size: var(--font-ui-small);
+}
+
+.laofan-html-preview-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: white;
+}
+
+.nav-file-title.laofan-html-reveal-highlight,
+.nav-folder-title.laofan-html-reveal-highlight {
+    animation: laofan-html-reveal 2.5s ease-out;
+}
+
+@keyframes laofan-html-reveal {
+    0%, 65% {
+        background-color: var(--text-highlight-bg);
+        box-shadow: inset 3px 0 var(--interactive-accent);
+    }
+    100% {
+        background-color: transparent;
+        box-shadow: inset 3px 0 transparent;
+    }
+}
+
+/* ---- 时间分组标题 ---- */
+.laofan-group-header {
+    color: #6a7a8a;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    padding: 8px 10px 4px;
+    user-select: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 8px;
+    transition: all 0.15s;
+    position: relative;
+    background: linear-gradient(135deg, rgba(91,141,239,0.04) 0%, rgba(91,141,239,0.01) 100%);
+    border-left: 3px solid transparent;
+}
+.laofan-group-header:first-child { padding-top: 8px; }
+.laofan-group-header:hover {
+    color: #3b6fd4;
+    background: linear-gradient(135deg, rgba(91,141,239,0.08) 0%, rgba(91,141,239,0.02) 100%);
+    border-left-color: #5b8def;
+}
+.laofan-group-header .laofan-group-arrow {
+    font-size: 8px;
+    transition: transform 0.25s ease, opacity 0.15s;
+    display: inline-block;
+    opacity: 0.5;
+    color: #5b8def;
+}
+.laofan-group-header:hover .laofan-group-arrow { opacity: 1; }
+.laofan-group-header.laofan-group-collapsed .laofan-group-arrow {
+    transform: rotate(-90deg);
+}
+.laofan-group-header .laofan-group-count {
+    background-color: rgba(91,141,239,0.1);
+    color: #5b8def;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 1px 7px;
+    border-radius: 10px;
+    margin-left: 4px;
+    transition: all 0.15s;
+}
+.laofan-group-header:hover .laofan-group-count {
+    background-color: rgba(91,141,239,0.18);
+}
+
+/* ---- 笔记卡片布局 ---- */
+.laofan-note-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 5px 10px;
+    margin: 1px 0;
+    background-color: #ffffff;
+    border: 1px solid #eef0f5;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+.laofan-note-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background-color: transparent;
+    transition: background-color 0.18s;
+}
+.laofan-note-item:hover {
+    background-color: #fafbfd;
+    border-color: #dde3f0;
+    box-shadow: 0 2px 8px rgba(91,141,239,0.07);
+}
+.laofan-note-item:hover::before {
+    background-color: rgba(91,141,239,0.25);
+}
+
+/* Active 状态 */
+.laofan-note-item-active {
+    background-color: rgba(91,141,239,0.06);
+    border-color: rgba(91,141,239,0.3);
+}
+.laofan-note-item-active::before {
+    background-color: #5b8def !important;
+}
+/* 多选状态 */
+.laofan-note-item.laofan-note-item-selected {
+    background-color: rgba(91,141,239,0.08);
+    border-color: rgba(91,141,239,0.35);
+}
+.laofan-note-item.laofan-note-item-selected::before {
+    background-color: rgba(91,141,239,0.6) !important;
+}
+.laofan-note-item.laofan-note-item-selected.laofan-note-item-active {
+    background-color: rgba(91,141,239,0.12);
+    border-color: rgba(91,141,239,0.5);
+}
+.laofan-note-item.laofan-note-item-selected.laofan-note-item-active::before {
+    background-color: #5b8def !important;
+}
+
+/* 多选复选框 */
+.laofan-note-select-checkbox {
+    width: 16px; height: 16px;
+    border: 1.5px solid #c5cdd8;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin: 2px 10px 0 0;
+    transition: all 0.15s;
+    background: #ffffff;
+}
+.laofan-note-select-checkbox:hover {
+    border-color: #5b8def;
+    background-color: rgba(91,141,239,0.06);
+}
+.laofan-note-select-checkbox.laofan-note-select-checked {
+    background-color: #5b8def;
+    border-color: #5b8def;
+}
+.laofan-note-select-checkbox.laofan-note-select-checked::after {
+    content: '';
+    display: block;
+    width: 5px; height: 8px;
+    border: solid #ffffff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin: 1px 0 0 4px;
+}
+
+/* 右侧主内容列 */
+.laofan-note-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+/* 标题 */
+.laofan-note-title {
+    color: #1a1e26;
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+    letter-spacing: 0.1px;
+}
+
+/* 搜索时显示的笔记所在目录 */
+.laofan-note-folder {
+    color: #8896a4;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.4;
+    margin-top: 1px;
+    cursor: default;
+}
+
+/* 描述+封面行 */
+.laofan-note-desc-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+.laofan-note-desc-wrap {
+    flex: 1;
+    min-width: 0;
+}
+.laofan-note-desc {
+    color: #6a7a8a;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+}
+
+/* 封面/缩略图（右侧） */
+.laofan-note-thumb {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 1px solid #eef0f5;
+}
+.laofan-note-thumb-img {
+    background-color: #f0f2f8;
+}
+.laofan-note-thumb-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    position: relative;
+    z-index: 1;
+}
+/* 后备 SVG 图标（图片加载失败时显示） */
+.laofan-note-thumb-img .laofan-thumb-fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+}
+.laofan-note-thumb-file {
+    background-color: transparent;
+}
+.laofan-note-thumb-file .laofan-thumb-fallback {
+    width: 100%; height: 100%;
+}
+
+/* 标签+时间行 */
+.laofan-note-info-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+.laofan-note-right-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+.laofan-note-tags-container {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    min-width: 0;
+    overflow: hidden;
+}
+.laofan-note-time-container {
+    color: #9aa3b0;
+    font-size: 11px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* 标签 Badge */
+.laofan-note-tag-item {
+    background-color: #eef1f8;
+    color: #5b7fb5;
+    font-size: 10.5px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+    line-height: 1.5;
+}
+.laofan-note-tag-item:hover {
+    background-color: #dde5f7;
+    color: #3b6fd4;
+}
+.laofan-note-tag-icon {
+    display: none;
+}
+.laofan-note-tag-separator {
+    display: none;
+}
+
+/* ---- 搜索高亮 ---- */
+.laofan-search-highlight {
+    background-color: #ffe58f;
+    border-radius: 2px;
+    padding: 0 1px;
+}
+
+/* ---- 空状态 ---- */
+.laofan-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #9aa3b0;
+    padding: 60px 20px 40px 20px;
+    font-size: 14px;
+    gap: 12px;
+}
+.laofan-empty-state svg {
+    width: 64px;
+    height: 64px;
+    opacity: 0.4;
+    margin-bottom: 4px;
+}
+.laofan-empty-state .laofan-empty-text {
+    color: #8b949e;
+    font-size: 13px;
+}
+
+/* ---- 笔记数量提示 ---- */
+.laofan-notes-count {
+    text-align: center;
+    color: #9aa3b0;
+    font-size: 11px;
+    padding-top: 4px;
+    padding-bottom: -14px;
+    padding-left: 6px;
+    padding-right: 6px;
+    border-top: 1px solid #eef0f5;
+    background-color: #ffffff;
+    letter-spacing: 0.2px;
+    flex-shrink: 0;
+}
+.laofan-notes-count:hover {
+    color: #5b8def;
+    background-color: #f7f8fa;
+}
+
+.laofan-notes-load-more {
+    flex: none;
+    align-self: center;
+    margin: 8px 0;
+}
+
+.laofan-today-viewed-button {
+    white-space: nowrap;
+    font-size: var(--font-ui-smaller);
+}
+.laofan-today-viewed-button[aria-pressed="true"] {
+    background: var(--background-modifier-hover);
+    color: var(--color-green, #238636);
+}
+.laofan-note-item.laofan-note-viewed-today::before {
+    background-color: var(--color-green, #2da44e);
+}
+
+/* ---- 存储详情弹窗 ---- */
+.laofan-storage-detail {
+    position: absolute;
+    background-color: #ffffff;
+    border: 1px solid #e2e6ee;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    z-index: 1000;
+    padding: 14px 16px;
+    min-width: 220px;
+}
+.laofan-storage-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1e26;
+    margin-bottom: 10px;
+}
+.laofan-storage-bar {
+    display: flex;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #eef0f5;
+    margin-bottom: 12px;
+}
+.laofan-storage-bar-notes {
+    background-color: #5b8def;
+    transition: width 0.3s;
+}
+.laofan-storage-bar-attach {
+    background-color: #f6ad00;
+    transition: width 0.3s;
+}
+.laofan-storage-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #4a5568;
+    padding: 3px 0;
+}
+.laofan-storage-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.laofan-storage-dot-notes { background-color: #5b8def; }
+.laofan-storage-dot-attach { background-color: #f6ad00; }
+.laofan-storage-size {
+    margin-left: auto;
+    font-weight: 500;
+    color: #1a1e26;
+}
+.laofan-storage-pct {
+    color: #9aa3b0;
+    font-size: 11px;
+    min-width: 32px;
+    text-align: right;
+}
+.laofan-storage-total {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #eef0f5;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a1e26;
+    text-align: right;
+}
+
+/* ---- 回到顶部 ---- */
+.laofan-scroll-to-top-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #5a6270;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: all 0.2s;
+    z-index: 100;
+    border: 1px solid #e8ebf0;
+}
+.laofan-scroll-to-top-btn:hover {
+    background-color: #5b8def;
+    color: #ffffff;
+    border-color: #5b8def;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(91,141,239,0.25);
+}
+.laofan-scroll-to-top-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ---- 下拉菜单 ---- */
+.laofan-tag-dropdown {
+    position: absolute;
+    background-color: #ffffff;
+    border: 1px solid #e2e6ee;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    z-index: 1000;
+    padding: 14px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+.laofan-tag-dropdown::-webkit-scrollbar { width: 5px; }
+.laofan-tag-dropdown::-webkit-scrollbar-track { background: transparent; }
+.laofan-tag-dropdown::-webkit-scrollbar-thumb {
+    background: #d0d7e2;
+    border-radius: 10px;
+}
 .laofan-type-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--background-modifier-border);
 }
-
-/* 折叠按钮样式 */
-.laofan-modal-collapse-btn {
-    padding: 4px 8px;
-    border: none;
-    background-color: transparent;
-    color: var(--text-muted);
-    font-size: 14px;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: all 0.2s ease;
-    width: 28px;
-    height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.laofan-modal-collapse-btn:hover {
-    background-color: var(--background-modifier-hover);
-    color: var(--text-accent);
-    transform: translateY(-1px);
-}
-
-/* 模态框部分标题 */
 .laofan-modal-section-title {
-    padding: 0 8px 8px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-muted);
-    border-bottom: 1px solid var(--background-modifier-border);
-    margin-bottom: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #8b949e;
+    margin: 12px 0 6px 0;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
-
-/* 模态框网格布局 */
+.laofan-modal-section-title:first-child {
+    margin-top: 0;
+}
+.laofan-modal-collapse-btn {
+    background: none;
+    border: none;
+    color: #8b949e;
+    cursor: pointer;
+    font-size: 12px;
+}
+.laofan-modal-collapse-btn:hover { color: #5b8def; }
 .laofan-modal-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
-    gap: 8px;
-    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
 }
-
-/* 模态框网格项 */
 .laofan-modal-grid-item {
-    padding: 8px 12px;
-    border: 1px solid var(--background-modifier-border);
-    background-color: var(--background-primary);
-    color: var(--text-normal);
-    font-size: 13px;
-    text-align: center;
-    cursor: pointer;
+    padding: 4px 10px;
     border-radius: 6px;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* 优化数字样式，使其好看但不抢眼 */
-/* 主文本样式 */
-.laofan-modal-grid-text {
-    color: var(--text-normal);
-    font-weight: normal;
-}
-
-/* 数字样式，使其不那么抢眼 */
-.laofan-modal-grid-count {
-    color: var(--text-muted);
+    border: 1px solid #e8ebf0;
+    background-color: #f8f9fc;
+    color: #4a5568;
     font-size: 12px;
-    font-weight: 400;
-    opacity: 0.8;
+    cursor: pointer;
+    transition: all 0.15s;
 }
-
-/* 激活状态下的文本样式 */
-.laofan-modal-grid-item.active .laofan-modal-grid-text {
-    color: white;
-    font-weight: 500;
-}
-
-/* 激活状态下的数字样式 */
-.laofan-modal-grid-item.active .laofan-modal-grid-count {
-    color: rgba(255, 255, 255, 0.9);
-    opacity: 1;
-}
-
 .laofan-modal-grid-item:hover {
-    background-color: var(--background-modifier-hover);
-    border-color: var(--text-accent);
+    background-color: #eef1f7;
+    border-color: #5b8def;
+    color: #3b6fd4;
 }
-
 .laofan-modal-grid-item.active {
-    background-color: var(--text-accent);
-    color: white;
-    border-color: var(--text-accent);
+    background-color: #5b8def;
+    color: #ffffff;
+    border-color: #5b8def;
 }
-
-/* 确保网格布局在不同屏幕尺寸下都有良好表现 */
-@media (max-width: 600px) {
-    .laofan-modal-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-/* 标签下拉菜单滚动条样式 */
-.laofan-tag-dropdown::-webkit-scrollbar {
-    width: 6px;
-}
-
-.laofan-tag-dropdown::-webkit-scrollbar-track {
-    background: var(--background-secondary);
-    border-radius: 3px;
-}
-
-.laofan-tag-dropdown::-webkit-scrollbar-thumb {
-    background: var(--background-modifier-border);
-    border-radius: 3px;
-}
-
-.laofan-tag-dropdown::-webkit-scrollbar-thumb:hover {
-    background: var(--background-modifier-hover);
-}
-
-/* 优化总数量显示样式 */
-.laofan-modal-total-count {
-    display: block;
-    text-align: right;
-    padding: 8px;
-    font-size: 12px;
-    color: var(--text-muted);
-    border-top: 1px solid var(--background-modifier-border);
-    margin-top: 8px;
-    font-weight: 500;
-}
-
-/* 列表容器 */
-.laofan-notes-list {
-    flex: 1;
-    overflow-y: auto;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-/* 笔记项 - 现代化扁平化设计 */
-.laofan-note-item {
-    padding: 10px 19px 10px 30px; /* 上10px，右19px，下10px，左30px */
-    background-color: var(--background-primary);
-    border: 1px solid var(--background-modifier-border);
-    cursor: pointer;
-    transition: all 0.2s ease;
-    border-radius: 8px;
-    margin: 4px 6px 4px 0; /* 增加上下外边距到4px */
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-    backdrop-filter: none;
-    width: calc(100% - 6px); /* 调整宽度以适应新的右边距：0px左边距 + 6px右边距 */
-    max-width: 600px;
-    text-align: left;
-    position: relative;
-    padding-left: 25px; /* 为序列号留出空间 */
-}
-
-/* 确保笔记列表靠左对齐 */
-.laofan-notes-list {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
-}
-
-/* Tooltip 样式 - 确保显示在右侧，与文件列表一致 */
-.laofan-note-item[data-tooltip] {
-    position: relative;
-}
-
-/* 覆盖 Obsidian 默认 tooltip 位置，使其显示在右侧 */
-.laofan-note-item .tooltip {
-    left: auto !important;
-    right: 0 !important;
-    transform: translateX(calc(100% + 8px)) translateY(-50%) !important;
-    top: 50% !important;
-    bottom: auto !important;
-}
-
-/* 确保 tooltip 箭头指向左侧（指向笔记项） */
-.laofan-note-item .tooltip::before {
-    left: -6px !important;
-    right: auto !important;
-    border-right-color: var(--background-primary) !important;
-    border-left-color: transparent !important;
-}
-
-/* 笔记序列号样式 - 优化为更柔和的设计 */
-.laofan-note-serial {
-    position: absolute;
-    left: 2px;
-    top: 50%;
-    transform: translateY(-50%);
+.laofan-modal-grid-text {}
+.laofan-modal-grid-count {
+    color: #9aa3b0;
     font-size: 11px;
-    color: var(--text-muted);
-    font-weight: 400;
-    width: 20px;
-    text-align: center;
-    padding: 2px 0;
-    border-radius: 0;
-    background-color: transparent;
+    margin-left: 2px;
+}
+.laofan-modal-grid-item.active .laofan-modal-grid-count {
+    color: rgba(255,255,255,0.7);
+}
+.laofan-modal-total-count {
+    text-align: right;
+    color: #9aa3b0;
+    font-size: 11px;
+    margin-top: 8px;
 }
 
-/* 选中状态下的序列号样式 */
-.laofan-note-item-active .laofan-note-serial {
-    color: var(--text-muted);
-    background-color: transparent;
+/* ---- 序列号（隐藏） ---- */
+.laofan-note-serial {
+    display: none;
 }
 
-.laofan-note-item:hover {
-    background-color: var(--background-modifier-hover);
-    border-color: var(--text-accent);
-    transform: translateY(0);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+/* ---- 对话框去模糊 ---- */
+.laofan-delete-modal-container .modal-bg {
+    background-color: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
 }
 
-/* 笔记项选中状态 - 现代化扁平化设计 */
-.laofan-note-item-active {
-    background-color: rgba(191, 179, 255, 0.2);
-    border: 1px solid rgba(132, 93, 235, 0.5);
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    transform: translateY(0);
-    backdrop-filter: none;
-}
-
-/* 笔记内容容器 - 用于包含标题、内容和缩略图 */
-.laofan-note-content-container {
-    position: relative;
-    width: 100%;
-}
-
-/* 笔记缩略图容器 */
-.laofan-note-thumbnail {
-    position: absolute;
-    top: -5px;
-    right: -14px; /* 增加3px，让缩略图右边多出3px */
-    width: 60px;
-    height: 60px;
+/* ---- 文件列表多选 ---- */
+.laofan-file-explorer-selected {
+    background-color: rgba(91,141,239,0.1) !important;
     border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    outline: 1px solid rgba(91,141,239,0.35);
+}
+.laofan-file-explorer-selected:hover {
+    background-color: rgba(91,141,239,0.16) !important;
+}
+
+/* ---- 滚动条 ---- */
+.laofan-notes-list::-webkit-scrollbar { width: 5px; }
+.laofan-notes-list::-webkit-scrollbar-track { background: transparent; }
+.laofan-notes-list::-webkit-scrollbar-thumb {
+    background: #d4dae4;
+    border-radius: 10px;
+}
+.laofan-notes-list::-webkit-scrollbar-thumb:hover { background: #b0b8c4; }
+
+/* ---- 调试面板（临时） ---- */
+.laofan-debug-panel {
+    position: fixed;
+    top: 50px;
+    right: 20px;
+    width: 280px;
+    background: #ffffff;
+    border: 2px solid #ff4757;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    z-index: 10000;
+    padding: 12px;
     font-size: 12px;
-    color: var(--text-muted);
-    overflow: hidden;
+    color: #333;
+    max-height: 80vh;
+    overflow-y: auto;
 }
-
-/* 图片缩略图样式 */
-.laofan-note-thumbnail-image {
-    background-color: rgba(132, 93, 235, 0.1);
-    border: 1px solid rgba(132, 93, 235, 0.3);
-}
-
-/* 文件缩略图样式 */
-.laofan-note-thumbnail-file {
-    background-color: rgba(63, 133, 245, 0.1);
-    border: 1px solid rgba(63, 133, 245, 0.3);
-}
-
-/* 图片缩略图中的图片元素 */
-.laofan-note-thumbnail-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 4px;
-}
-
-/* 笔记标题 */
-.laofan-note-title {
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--text-normal);
-    margin-bottom: 4px;
-    line-height: 1.4;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    max-width: calc(100% - 48px); /* 为缩略图留出更多空间 */
-}
-
-/* 笔记内容预览 */
-.laofan-note-content {
+.laofan-debug-panel .debug-title {
+    font-weight: 700;
     font-size: 14px;
-    color: var(--text-muted);
-    margin-bottom: 8px;
-    line-height: 1.5;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    max-width: calc(100% - 48px); /* 为缩略图留出更多空间 */
-}
-
-/* 加载更多按钮 */
-.laofan-load-more-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
-    background-color: var(--background-secondary);
-    border: 1px solid var(--background-modifier-border);
-    border-radius: 8px;
-    margin: 6px 6px 6px 0;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    color: var(--text-muted);
-    font-size: 14px;
-    text-align: center;
-    width: calc(100% - 6px);
-    max-width: 600px;
-}
-
-.laofan-load-more-btn:hover {
-    background-color: var(--background-modifier-hover);
-    color: var(--text-normal);
-    border-color: var(--text-accent);
-}
-
-/* 笔记底部信息栏 */
-.laofan-note-info-bar {
+    color: #ff4757;
+    margin-bottom: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 8px;
-    font-size: 12px;
 }
-
-/* 标签容器 - 左侧 */
-.laofan-note-tags-container {
-    color: var(--text-muted);
-    max-width: 60%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    display: flex;
-    align-items: center;
-    flex-wrap: nowrap;
-}
-
-/* 时间容器 - 右侧 */
-.laofan-note-time-container {
-    color: var(--text-faint);
-}
-
-/* 标签项 */
-.laofan-note-tag-item {
-    display: inline-flex;
-    align-items: center;
+.laofan-debug-panel .debug-close {
     cursor: pointer;
-    color: var(--text-accent);
-    transition: color 0.2s ease;
+    font-size: 18px;
+    color: #999;
+    background: none;
+    border: none;
+    line-height: 1;
 }
-
-.laofan-note-tag-item:hover {
-    color: var(--text-accent-hover);
+.laofan-debug-panel .debug-close:hover { color: #ff4757; }
+.laofan-debug-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
 }
-
-/* 标签图标 */
-.laofan-note-tag-icon {
-    margin-right: 4px;
-    font-size: 10px;
-    opacity: 0.8;
-}
-
-/* 标签文本 */
-.laofan-note-tag-text {
-    font-size: 12px;
-}
-
-/* 标签分隔符 */
-.laofan-note-tag-separator {
-    margin: 0 4px;
-    color: var(--text-muted);
-}
-
-/* 兼容旧样式类 */
-.laofan-note-time {
-    color: var(--text-faint);
-}
-
-.laofan-note-tags {
-    color: var(--text-muted);
-    max-width: 60%;
+.laofan-debug-row label {
+    flex: 1;
+    font-size: 11px;
+    color: #555;
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
 }
-
-/* 搜索高亮样式 */
-.laofan-search-highlight {
-    background-color: var(--text-accent-hover);
-    color: var(--text-accent);
+.laofan-debug-row input[type="range"] {
+    width: 90px;
+    accent-color: #ff4757;
+}
+.laofan-debug-row .debug-val {
+    width: 36px;
+    text-align: right;
+    font-size: 11px;
+    color: #ff4757;
     font-weight: 600;
-    padding: 0 2px;
 }
+.laofan-debug-row .debug-unit {
+    font-size: 10px;
+    color: #999;
+    width: 16px;
+}
+.laofan-debug-section {
+    font-weight: 600;
+    font-size: 11px;
+    color: #999;
+    margin: 8px 0 4px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-top: 1px solid #eee;
+    padding-top: 6px;
+}
+.laofan-debug-copy {
+    margin-top: 8px;
+    width: 100%;
+    padding: 6px;
+    background: #5b8def;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+.laofan-debug-copy:hover { background: #4a7ad9; }
 
-/* 空状态 */
-.laofan-empty-state {
+/* ---- 笔记详情侧边栏视图 ---- */
+.laofan-note-info-view {
+    height: 100%;
     display: flex;
+    flex-direction: column;
+}
+.laofan-note-info-content {
+    padding: 8px;
+    overflow-y: auto;
+    flex: 1;
+}
+.laofan-info-empty {
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     height: 200px;
-    color: var(--text-muted);
-    font-size: 14px;
-    padding: 40px;
+    color: #94a3b8;
 }
+.laofan-info-empty svg { margin-bottom: 12px; opacity: 0.6; }
+.laofan-info-empty-text { font-size: 13px; }
 
-/* 删除确认对话框样式 - 完全透明背景，可以看到后面的笔记 */
-.laofan-delete-modal-container .modal-bg {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    background-color: transparent !important;
-    background: transparent !important;
+/* 头部 */
+.laofan-info-header {
+    padding: 16px 16px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 4px;
 }
-
-/* 移除 body 上的模糊效果（如果有的话） */
-body:has(.laofan-delete-modal-container) .app-container {
-    filter: none !important;
-}
-
-/* 删除确认对话框内容样式 */
-.laofan-delete-modal-message {
-    margin-bottom: 20px;
-    white-space: pre-line;
-    line-height: 1.6;
-}
-
-.laofan-delete-modal-buttons {
+.laofan-info-filename {
+    font-weight: 600;
+    font-size: 18px;
+    color: #1e293b;
+    word-break: break-all;
+    cursor: pointer;
+    transition: color 0.15s;
     display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 20px;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.laofan-info-filename:hover {
+    color: #3b82f6;
+}
+/* 编辑状态 */
+.laofan-info-edit-status {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-weight: 500;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+.laofan-status-editing {
+    background: #fff3e0;
+    color: #e67e22;
+    animation: laofan-pulse 1.2s ease-in-out infinite;
+}
+.laofan-status-saved {
+    background: #ecfdf5;
+    color: #10b981;
+}
+@keyframes laofan-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
 }
 
-/* 笔记数量显示 - 仅在滚动到底部时显示 */
-.laofan-notes-count {
+/* 面包屑 */
+.laofan-info-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px;
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 6px;
+}
+/* 状态和版本号行 */
+.laofan-info-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+.laofan-info-version {
+    font-size: 10px;
+    color: #94a3b8;
+    background: #f1f5f9;
+    padding: 1px 5px;
+    border-radius: 9999px;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+.laofan-breadcrumb-item {
+    color: #3b82f6;
+    cursor: pointer;
+    transition: all 0.15s;
+    padding: 1px 3px;
+    border-radius: 4px;
+}
+.laofan-breadcrumb-item:hover {
+    color: #2563eb;
+    background: #dbeafe;
+}
+.laofan-breadcrumb-sep {
+    color: #cbd5e1;
+    font-size: 10px;
+    margin: 0 1px;
+}
+.laofan-breadcrumb-current {
+    color: #64748b;
+    cursor: pointer;
+    padding: 1px 3px;
+    border-radius: 4px;
+}
+.laofan-breadcrumb-current:hover {
+    color: #3b82f6;
+    background: #dbeafe;
+}
+
+/* 通用 section */
+.laofan-info-section {
     padding: 12px 16px;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 14px;
-    background-color: var(--background-primary);
-    border-top: 1px solid var(--background-modifier-border);
-    position: sticky;
-    bottom: 0;
-    z-index: 10;
+    border-bottom: 1px solid #f1f5f9;
+}
+.laofan-info-section:last-child { border-bottom: none; }
+.laofan-info-section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #3b82f6;
+    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+}
+.laofan-info-row-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 8px;
+    margin-bottom: 2px;
+}
+.laofan-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed #f1f5f9;
+}
+.laofan-info-row:last-child { border-bottom: none; }
+.laofan-info-row span:first-child {
+    color: #64748b;
+}
+.laofan-info-row span:last-child {
+    color: #1e293b;
+    font-weight: 500;
+    text-align: right;
+    max-width: 60%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-/* 快速置顶按钮 - 固定在右下角 */
-.laofan-scroll-to-top-btn {
-    position: fixed;
-    bottom: 40px;
-    right: 40px;
-    width: 36px;
-    height: 36px;
+/* 存储详情 */
+.laofan-info-storage {
+    background: #fafbfc;
+    border-radius: 8px;
+    margin: 4px 0;
+}
+.laofan-storage-bar {
+    display: flex;
+    height: 8px;
+    border-radius: 9999px;
+    overflow: hidden;
+    background: #e2e8f0;
+    margin: 10px 0 12px;
+}
+.laofan-storage-bar-notes {
+    background: #3b82f6;
+    transition: width 0.4s ease;
+}
+.laofan-storage-bar-attach {
+    background: #f59e0b;
+    transition: width 0.4s ease;
+}
+.laofan-storage-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    font-size: 13px;
+    color: #1e293b;
+}
+.laofan-storage-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background-color: var(--interactive-normal);
-    color: var(--text-normal);
+    flex-shrink: 0;
+}
+.laofan-storage-dot-notes { background: #3b82f6; }
+.laofan-storage-dot-attach { background: #f59e0b; }
+.laofan-storage-pct {
+    margin-left: auto;
+    color: #64748b;
+    font-size: 13px;
+}
+.laofan-storage-total {
+    text-align: right;
+    font-size: 14px;
+    color: #1e293b;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 8px;
+    font-weight: 600;
+}
+.laofan-info-total-val {
+    color: #3b82f6 !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+}
+
+/* 标签样式 */
+.laofan-info-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 2px 0;
+}
+.laofan-info-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #dbeafe;
+    color: #0369a1;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+.laofan-info-tag:hover {
+    background: #bfdbfe;
+    filter: brightness(0.95);
+}
+.laofan-info-tag-count {
+    background: rgba(255,255,255,0.5);
+    color: #0369a1;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 9999px;
+    font-weight: 600;
+}
+
+/* 双链样式 */
+.laofan-info-links-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.laofan-info-link-col {
+    min-width: 0;
+}
+.laofan-info-sub-title {
+    font-size: 12px;
+    color: #64748b;
+    margin: 8px 0 4px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.laofan-info-link-count {
+    background: #dbeafe;
+    color: #3b82f6;
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 9999px;
+    font-weight: 600;
+}
+.laofan-info-link-item {
+    font-size: 13px;
+    color: #3b82f6;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    word-break: break-all;
+}
+.laofan-info-link-item:hover {
+    background: #dbeafe;
+}
+.laofan-info-no-link {
+    font-size: 12px;
+    color: #94a3b8;
+    padding: 2px 0;
+}
+
+/* ---- AI 推荐功能样式 ---- */
+.laofan-ai-section {
+    background: #fafbfc;
+}
+.laofan-ai-loading {
+    font-size: 12px;
+    color: #94a3b8;
+    padding: 8px 0;
+    text-align: center;
+}
+.laofan-ai-empty {
+    font-size: 12px;
+    color: #94a3b8;
+    padding: 6px 0;
+}
+.laofan-ai-placeholder {
+    font-size: 12px;
+    color: #94a3b8;
+    padding: 6px 0;
+}
+.laofan-ai-error {
+    font-size: 12px;
+    color: #ef4444;
+    padding: 6px 0;
+}
+.laofan-ai-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    transition: all 0.3s ease;
-    z-index: 1000;
+    gap: 6px;
+    width: 100%;
+    padding: 8px 12px;
+    margin-top: 8px;
+    background: #3b82f6;
+    color: white;
     border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.laofan-ai-btn:hover {
+    background: #2563eb;
+}
+.laofan-ai-btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+/* 相同标签笔记搜索框 */
+.laofan-same-tag-search-wrap {
+    padding: 4px 8px;
+}
+.laofan-same-tag-search {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #fff;
+    color: #1e293b;
+    font-size: 12px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.laofan-same-tag-search:focus {
+    border-color: #5b8def;
+    box-shadow: 0 0 0 2px rgba(91,141,239,0.15);
+}
+.laofan-same-tag-search::placeholder {
+    color: #94a3b8;
+    font-size: 12px;
+}
+/* 全库搜索结果头部 */
+.laofan-search-result-header {
+    padding: 4px 8px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 6px;
+}
+.laofan-search-result-count {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 500;
+}
+/* 标签搜索结果样式 */
+.laofan-tag-search-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.laofan-tag-search-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    color: #1e293b;
+    transition: background 0.15s;
+}
+.laofan-tag-search-item:hover {
+    background: #dbeafe;
+}
+.laofan-tag-search-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: monospace;
+    color: #3b82f6;
+    font-weight: 500;
+}
+.laofan-tag-add-btn {
+    background: transparent;
+    border: 1px solid #3b82f6;
+    color: #3b82f6;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+    flex-shrink: 0;
+    line-height: 1.4;
+}
+.laofan-tag-add-btn:hover {
+    background: #3b82f6;
+    color: #fff;
+}
+.laofan-tag-add-btn.laofan-tag-added {
+    border-color: #10b981;
+    color: #10b981;
+    background: #d1fae5;
+    cursor: default;
+}
+.laofan-tag-add-btn.laofan-tag-added:hover {
+    background: #d1fae5;
+    color: #10b981;
+}
+/* 相同标签笔记 */
+.laofan-same-tag-group {
+    margin-bottom: 8px;
+}
+.laofan-same-tag-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #3b82f6;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.laofan-same-tag-count {
+    background: #dbeafe;
+    color: #3b82f6;
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 9999px;
+    font-weight: 600;
+}
+.laofan-same-tag-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.laofan-same-tag-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-size: 12px;
+    color: #1e293b;
+}
+.laofan-same-tag-item:hover {
+    background: #dbeafe;
+}
+.laofan-same-tag-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.laofan-same-tag-more {
+    font-size: 11px;
+    color: #94a3b8;
+    padding: 2px 8px;
+}
+.laofan-insert-link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background: #dbeafe;
+    color: #3b82f6;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    flex-shrink: 0;
+}
+.laofan-insert-link-btn:hover {
+    background: #3b82f6;
+    color: white;
+}
+.laofan-insert-link-btn.laofan-inserted {
+    background: #10b981;
+    color: white;
+    cursor: default;
+}
+/* AI 推荐结果 */
+.laofan-ai-rec-item {
+    padding: 8px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+.laofan-ai-rec-item:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 1px 3px rgba(59,130,246,0.1);
+}
+.laofan-ai-rec-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+.laofan-ai-rec-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+}
+.laofan-ai-rec-reason {
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.5;
+}
+/* AI 建议标签 */
+.laofan-suggest-tags-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #3b82f6;
+    margin: 8px 0 6px;
+}
+.laofan-suggest-tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.laofan-suggest-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    background: #dbeafe;
+    color: #0369a1;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: default;
+    transition: all 0.15s;
+}
+.laofan-suggest-tag-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    background: rgba(59,130,246,0.2);
+    color: #3b82f6;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+.laofan-suggest-tag-add:hover {
+    background: #3b82f6;
+    color: white;
+}
+.laofan-suggest-tag.laofan-tag-added {
+    background: #d1fae5;
+    color: #059669;
+}
+.laofan-suggest-tag.laofan-tag-added .laofan-suggest-tag-add {
+    background: #10b981;
+    color: white;
+    cursor: default;
+}
+/* 已有标签样式 */
+.laofan-suggest-tag.laofan-tag-existing {
+    background: #f0fdf4;
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
+}
+.laofan-suggest-tag.laofan-tag-existing .laofan-suggest-tag-add {
+    background: #dcfce7;
+    color: #16a34a;
+    cursor: default;
+}
+/* 采纳后样式 */
+.laofan-suggest-tag.laofan-tag-adopted {
+    background: #d1fae5;
+    color: #059669;
+}
+.laofan-suggest-tag.laofan-tag-adopted .laofan-suggest-tag-add {
+    background: #10b981;
+    color: white;
+    cursor: default;
+}
+/* AI描述 */
+.laofan-ai-desc {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-bottom: 6px;
+    line-height: 1.5;
+}
+/* AI上次分析时间 */
+.laofan-ai-last-time {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-bottom: 8px;
+}
+/* AI提示词输入 */
+.laofan-ai-prompt-wrap {
+    margin-bottom: 10px;
+}
+.laofan-ai-prompt-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    font-size: 12px;
+    background: var(--background-primary);
+    color: var(--text-normal);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+}
+.laofan-ai-prompt-input:focus {
+    border-color: #3b82f6;
+}
+.laofan-ai-prompt-input::placeholder {
+    color: #94a3b8;
+}
+/* AI操作区域 */
+.laofan-ai-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+.laofan-ai-accept-all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 8px 12px;
+    background: #10b981;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.laofan-ai-accept-all:hover {
+    background: #059669;
+}
+/* AI底部区域 */
+.laofan-ai-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+.laofan-ai-tokens {
+    font-size: 11px;
+    color: #94a3b8;
+    text-align: center;
+    padding: 4px 0;
+}
+/* 标签数量 */
+.laofan-suggest-tag-count {
+    background: rgba(255,255,255,0.5);
+    padding: 1px 5px;
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 600;
+}
+/* AI推荐列表链接按钮 */
+.laofan-ai-rec-link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background: #dbeafe;
+    color: #3b82f6;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    flex-shrink: 0;
+}
+.laofan-ai-rec-link-btn:hover {
+    background: #3b82f6;
+    color: white;
+}
+.laofan-ai-rec-link-btn.laofan-linked {
+    background: #10b981;
+    color: white;
+    cursor: default;
+}
+
+/* ---- 移动端适配 ---- */
+.is-mobile .laofan-notes-list-container {
+    background-color: #f7f8fa;
+    z-index: 1;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    height: 100dvh;
+}
+.is-mobile .laofan-notes-list {
+    min-height: 0;
+}
+.is-mobile .laofan-search-container {
+    padding: 5px;
+    border-bottom: none;
+    z-index: 2;
+    position: relative;
+}
+.is-mobile .laofan-category-container {
+    padding-top: 0px;
+    z-index: 2;
+    position: relative;
+}
+.is-mobile .laofan-notes-count {
+    padding-bottom: 7px;
+    color: #666e7e;
+    z-index: 2;
+    position: relative;
+    background-color: #ffffff;
+}
+.is-mobile .laofan-note-title {
+    color: #1a1e26;
+}
+.is-mobile .laofan-note-folder {
+    color: #8896a4;
+    font-size: 11px;
+}
+.is-mobile .laofan-note-desc {
+    color: #555d6e;
+}
+.is-mobile .laofan-note-tag {
+    color: #5b8def;
+}
+.is-mobile .laofan-note-time {
+    color: #6b7280;
+}
+.is-mobile .laofan-note-item {
+    padding-top: 7px;
+    padding-bottom: 7px;
+}
+.is-mobile .laofan-search-inner input {
+    font-size: 16px;
+}
+.is-mobile .laofan-category-btn {
+    font-size: 12px;
+    padding: 2px 10px;
+}
+
+/* ---- 网页导入对话框样式（复刻小红书插件） ---- */
+.laofan-web-import-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+}
+.laofan-web-import-row {
+    display: flex;
+    flex-direction: column;
+}
+.laofan-web-import-row p {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    color: #1e293b;
+    font-weight: 500;
+}
+.laofan-web-import-textarea {
+    width: 100%;
+    height: 100px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 13px;
+    background: #ffffff;
+    color: #1e293b;
+    outline: none;
+    resize: vertical;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+.laofan-web-import-textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+}
+.laofan-web-import-textarea::placeholder {
+    color: #94a3b8;
+}
+.laofan-web-import-chip-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.laofan-web-import-chip {
+    padding: 4px 8px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    background-color: #f0f0f0;
+    color: #000;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 12px;
+    font-weight: 500;
+}
+.laofan-web-import-chip:hover {
+    background-color: #e2e8f0;
+}
+.laofan-web-import-chip.laofan-web-import-chip--selected {
+    background-color: #3b82f6;
+    color: #fff;
+    border-color: #3b82f6;
+}
+.laofan-web-import-chip.laofan-web-import-chip--add {
+    background-color: #f0fdf4;
+    color: #16a34a;
+    border-color: #86efac;
+}
+.laofan-web-import-chip.laofan-web-import-chip--add:hover {
+    background-color: #dcfce7;
+}
+.laofan-web-import-folder-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.laofan-web-import-folder-header p {
+    margin: 0;
+    min-width: fit-content;
+}
+.laofan-web-import-folder-input-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+}
+.laofan-web-import-folder-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 13px;
+    background: #ffffff;
+    color: #1e293b;
+    outline: none;
+    cursor: text;
+    box-sizing: border-box;
+}
+.laofan-web-import-folder-input:focus {
+    border-color: #3b82f6;
+}
+.laofan-web-import-folder-input:hover {
+    background: #f8fafc;
+}
+.laofan-web-import-folder-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    z-index: 1000;
+    margin-top: 4px;
+}
+.laofan-web-import-folder-item {
+    padding: 8px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+.laofan-web-import-folder-item:hover {
+    background-color: #f1f5f9;
+}
+.laofan-web-import-folder-item--selected {
+    background-color: #dbeafe;
+    color: #2563eb;
+    font-weight: 500;
+}
+.laofan-web-import-tag-empty {
+    color: var(--text-muted);
+    font-size: 13px;
+    font-style: italic;
+}
+.laofan-web-import-ai-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.laofan-web-import-ai-button {
+    padding: 8px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+.laofan-web-import-ai-button:hover {
+    border-color: #3b82f6;
+    background: #f0f7ff;
+}
+.laofan-web-import-ai-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.laofan-web-import-ai-button--done {
+    border-color: #22c55e;
+    background: #f0fdf4;
+    color: #15803d;
+}
+.laofan-web-import-ai-status {
+    font-size: 12px;
+    color: var(--text-muted);
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.laofan-web-import-ai-status--done {
+    color: #15803d;
+}
+.laofan-web-import-platform-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+.laofan-web-import-platform-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+.laofan-web-import-platform-tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: var(--background-modifier-hover);
+    color: var(--text-normal);
+    white-space: nowrap;
+}
+.laofan-web-import-note-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+.laofan-web-import-note-status--exists {
+    color: #d97706;
+    font-weight: 500;
+}
+.laofan-web-import-note-status--new {
+    color: #15803d;
+    font-weight: 500;
+}
+.laofan-web-import-note-status-link {
+    color: var(--text-accent);
+    cursor: pointer;
+    text-decoration: underline;
+}
+.laofan-web-import-note-status-link:hover {
     opacity: 0.8;
 }
-
-.laofan-scroll-to-top-btn:hover {
-    background-color: var(--interactive-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    opacity: 1;
+.laofan-web-import-view-button {
+    padding: 8px 16px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    background: var(--background-secondary);
+    color: var(--text-normal);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.laofan-web-import-view-button:hover {
+    background: var(--background-modifier-hover);
+}
+.laofan-web-import-ai-result-panel {
+    margin-top: 8px;
+    padding: 12px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    background: var(--background-secondary);
+    max-height: 400px;
+    overflow-y: auto;
+}
+.laofan-web-import-ai-section {
+    margin-bottom: 12px;
+}
+.laofan-web-import-ai-section:last-child {
+    margin-bottom: 0;
+}
+.laofan-web-import-ai-section-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text-normal);
+}
+.laofan-web-import-ai-summary-input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    background: var(--background-primary);
+    color: var(--text-normal);
+    font-size: 13px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+.laofan-web-import-ai-summary-input:focus {
+    outline: none;
+    border-color: var(--interactive-accent);
+}
+.laofan-web-import-ai-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+.laofan-web-import-ai-tag-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 12px;
+    font-size: 12px;
+    cursor: pointer;
+    background: var(--background-primary);
+    transition: all 0.15s;
+}
+.laofan-web-import-ai-tag-item:hover {
+    border-color: var(--interactive-accent);
+}
+.laofan-web-import-ai-tag-item--selected {
+    border-color: #22c55e;
+    background: #f0fdf4;
+    color: #15803d;
+}
+.laofan-web-import-ai-tag-count {
+    font-size: 10px;
+    color: var(--text-muted);
+    background: var(--background-modifier-hover);
+    padding: 1px 4px;
+    border-radius: 6px;
+}
+.laofan-web-import-ai-tag-add {
+    font-weight: bold;
+    color: var(--interactive-accent);
+    cursor: pointer;
+    padding: 0 2px;
+}
+.laofan-web-import-ai-tag-item--selected .laofan-web-import-ai-tag-add {
+    color: #15803d;
+}
+.laofan-web-import-ai-accept-btn {
+    padding: 4px 10px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    background: var(--background-primary);
+    color: var(--text-normal);
+    font-size: 12px;
+    cursor: pointer;
+    margin-top: 4px;
+}
+.laofan-web-import-ai-accept-btn:hover {
+    border-color: var(--interactive-accent);
+    background: var(--background-modifier-hover);
+}
+.laofan-web-import-ai-link-item {
+    padding: 8px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    background: var(--background-primary);
+    transition: all 0.15s;
+}
+.laofan-web-import-ai-link-item--selected {
+    border-color: #22c55e;
+    background: #f0fdf4;
+}
+.laofan-web-import-ai-link-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.laofan-web-import-ai-link-name {
+    font-size: 13px;
+    font-weight: 500;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.laofan-web-import-ai-link-btn {
+    padding: 2px 8px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    background: var(--background-primary);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--interactive-accent);
+    flex-shrink: 0;
+}
+.laofan-web-import-ai-link-btn:hover {
+    border-color: var(--interactive-accent);
+}
+.laofan-web-import-ai-link-item--selected .laofan-web-import-ai-link-btn {
+    color: #15803d;
+    border-color: #22c55e;
+}
+.laofan-web-import-ai-link-reason {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.4;
+}
+.laofan-web-import-download-row {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+.laofan-web-import-download-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.laofan-web-import-download-wrapper input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #3b82f6;
+    cursor: pointer;
+}
+.laofan-web-import-download-label {
+    cursor: pointer;
+    margin: 0;
+    line-height: normal;
+    font-size: 13px;
+    color: #475569;
+}
+.laofan-web-import-button-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+.laofan-web-import-submit-button {
+    width: 100%;
+    margin: 0;
+    padding: 10px 20px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.laofan-web-import-submit-button:hover {
+    background: #2563eb;
+}
+.laofan-web-import-status {
+    font-size: 12px;
+    color: #64748b;
+    min-height: 18px;
+    padding: 4px 0;
+    text-align: center;
 }
 
-.laofan-scroll-to-top-btn svg {
-    width: 18px;
+/* ---- 设置面板标签页样式 ---- */
+.laofan-settings-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--background-modifier-border);
+    margin-bottom: 16px;
+}
+.laofan-settings-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 13px;
+}
+.laofan-settings-tab:hover {
+    background-color: var(--background-modifier-hover);
+}
+.laofan-settings-tab--active {
+    background-color: var(--interactive-accent);
+    color: var(--text-on-accent);
+}
+.laofan-settings-tab-icon {
+    font-size: 14px;
+}
+.laofan-settings-tab-text {
+    font-weight: 500;
+}
+.laofan-settings-content {
+    padding: 0 4px;
+}
+
+/* ---- 设置面板分组样式 ---- */
+.laofan-settings-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 24px 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #e2e8f0;
+    letter-spacing: 0.3px;
+}
+.laofan-settings-section-title:first-child {
+    margin-top: 16px;
+}
+.laofan-settings-info {
+    padding: 10px 12px;
+    background: #f0fdf4;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #059669;
+    margin-top: 8px;
+}
+.laofan-settings-info strong {
+    color: #047857;
+}
+
+/* 设置页目录选择器 */
+.laofan-settings-folder-wrapper {
+    position: relative;
+    display: inline-block;
+    z-index: 9999;
+}
+.setting-item:has(.laofan-settings-folder-wrapper) .setting-item-control {
+    overflow: visible;
+}
+.laofan-settings-folder-input {
+    padding: 4px 8px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    background: var(--background-primary);
+    color: var(--text-normal);
+    font-size: 13px;
+    outline: none;
+}
+.laofan-settings-folder-input:focus {
+    border-color: var(--interactive-accent);
+}
+.laofan-settings-folder-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 280px;
+    max-height: 240px;
+    overflow-y: auto;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 9999;
+    margin-top: 2px;
+}
+.laofan-settings-folder-item {
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-normal);
+    border-bottom: 1px solid var(--background-modifier-border);
+}
+.laofan-settings-folder-item:last-child {
+    border-bottom: none;
+}
+.laofan-settings-folder-item:hover {
+    background: var(--background-modifier-hover);
+}
+.laofan-settings-folder-btn {
+    padding: 4px 12px;
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    white-space: nowrap;
+}
+.laofan-settings-folder-btn:hover {
+    opacity: 0.9;
+}
+
+/* 排除目录 */
+.laofan-exclude-folders-container {
+    margin: 8px 0;
+}
+.laofan-exclude-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+.laofan-exclude-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    background: var(--background-modifier-border);
+    border-radius: 12px;
+    font-size: 12px;
+    color: var(--text-normal);
+}
+.laofan-exclude-chip-remove {
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: bold;
+    margin-left: 2px;
+}
+.laofan-exclude-chip-remove:hover {
+    color: var(--text-error);
+}
+.laofan-exclude-select-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.laofan-explorer-search-bar {
+    display: flex;
+    gap: 6px;
+    padding: 3px 8px 6px;
+    flex: none;
+}
+/* Zen centers the native buttons; keep them beside the search controls. */
+body .nav-header:has(> .laofan-explorer-search-bar) {
+    display: flex;
+    flex: 0 0 auto;
+    flex-flow: row nowrap;
+    box-sizing: border-box;
+    min-height: calc(var(--input-height, 28px) + 8px);
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 4px 8px;
+    overflow-x: auto;
+}
+.nav-header:has(> .laofan-explorer-search-bar) > .nav-buttons-container {
+    flex: none;
+    gap: 0;
+}
+.nav-header > .laofan-explorer-search-bar {
+    flex: 1 1 auto;
+    align-items: center;
+    min-width: 115px;
+    gap: 4px;
+    padding: 0;
+}
+.nav-header > .laofan-explorer-search-bar input,
+.nav-header > .laofan-explorer-search-bar button {
+    height: var(--input-height, 28px);
+}
+.nav-header > .laofan-explorer-search-bar input::-webkit-search-cancel-button {
+    display: none;
+}
+.laofan-explorer-search-bar input {
+    flex: 1;
+    min-width: 0;
+}
+.laofan-explorer-search-bar button {
+    max-width: 42%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.nav-files-container.laofan-explorer-search-hidden,
+.laofan-explorer-search-results[hidden],
+.laofan-explorer-search-bar button[hidden] {
+    display: none;
+}
+.laofan-explorer-search-results {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 0 8px 6px;
+}
+.laofan-explorer-search-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.laofan-explorer-search-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.laofan-explorer-search-actions .laofan-explorer-search-html-toggle {
+    height: 24px;
+    padding: 0 7px;
+    font-size: var(--font-ui-smaller);
+}
+.laofan-explorer-search-actions .laofan-explorer-search-html-toggle[aria-pressed="true"] {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+}
+.laofan-explorer-search-folder {
+    margin-inline-start: 10px;
+    padding-inline-start: 5px;
+    border-inline-start: 1px solid var(--background-modifier-border);
+}
+.laofan-explorer-search-folder > summary {
+    cursor: pointer;
+    color: var(--text-muted);
+    padding: 3px 0;
+    overflow-wrap: anywhere;
+}
+.laofan-explorer-search-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 0;
+}
+.laofan-explorer-search-row button.laofan-explorer-search-file {
+    flex: 1;
+    min-width: 0;
+    height: auto;
+    display: block;
+    padding: 4px 6px;
+    text-align: start;
+    box-shadow: none;
+}
+.laofan-explorer-search-row button.laofan-explorer-search-file[aria-current="true"] {
+    background: color-mix(in srgb, var(--interactive-accent) 12%, var(--background-primary));
+    border-color: var(--interactive-accent);
+    box-shadow: inset 3px 0 var(--interactive-accent);
+}
+.laofan-explorer-search-file span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.laofan-explorer-search-path,
+.laofan-explorer-search-summary {
+    color: var(--text-muted);
+    font-size: var(--font-ui-smaller);
+}
+.laofan-explorer-search-row > button.laofan-explorer-search-locate {
+    flex: 0 0 26px;
+    width: 26px;
+    min-width: 26px;
+    height: 26px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    box-shadow: none;
+    color: var(--text-muted);
+}
+.laofan-explorer-search-locate svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* 列表底部统计 */
+.laofan-html-list-stats {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 6px 8px;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: default;
+    letter-spacing: 0.2px;
+    border-top: 1px solid var(--background-modifier-border);
+    background: var(--background-secondary);
+    flex-shrink: 0;
+    order: 9999;
+}
+.laofan-explorer-stats.laofan-notes-count {
+    cursor: pointer;
+    padding: 3px 6px;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    order: 9999;
+}
+
+:has(> .nav-files-container ~ .laofan-explorer-stats) {
+    flex-direction: column;
+}
+
+/* 确保 nav-files-container 的父容器是列布局 */
+.nav-files-container:has(~ .laofan-explorer-stats) {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+/* ====== 元数据快照区域 ====== */
+.laofan-metadata-section .laofan-info-row {
+    padding: 3px 0;
+    font-size: 12px;
+}
+.laofan-meta-top3-row {
+    display: flex;
+    align-items: flex-start !important;
+    padding: 4px 0;
+}
+.laofan-meta-top3-row > span:first-child {
+    padding-top: 2px;
+    flex-shrink: 0;
+}
+.laofan-meta-top3-list {
+    flex: 1;
+    text-align: right;
+    min-width: 0;
+}
+.laofan-meta-top3-list div:hover {
+    color: #3b82f6;
+    cursor: pointer;
+}
+.laofan-meta-refresh-btn {
+    font-size: 12px !important;
+    padding: 6px 12px !important;
+}
+.laofan-meta-refresh-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* ====== 文件夹新增笔记计数徽章（第三方导入后显示） ====== */
+.nav-folder-title[data-new-count]::before {
+    content: attr(data-new-count);
+    order: 1;
+    margin-left: 4px;
+    min-width: 18px;
     height: 18px;
+    line-height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: rgba(255,165,0,0.12);
+    color: #ff8c00;
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.nav-folder-title[data-new-count]:hover::before {
+    background: rgba(255,165,0,0.22);
+}
+body.laofan-count-no-bg .nav-folder-title[data-new-count]::before {
+    background: transparent;
+    color: #ff8c00;
+    border-radius: 0;
+    padding: 0;
+    min-width: auto;
+    height: auto;
+    line-height: inherit;
+}
+body.laofan-count-no-bg .nav-folder-title[data-new-count]:hover::before {
+    background: transparent;
+}
+
+/* ====== 未读笔记：整行浅色底，行尾圆点 ====== */
+.nav-file-title[data-new-file]:not(.is-active) {
+    background-color: rgba(255, 165, 0, 0.14);
+    background-image: radial-gradient(circle, var(--color-orange, #e58a00) 2.5px, transparent 3px);
+    background-size: 6px 6px;
+    background-position: right 9px center;
+    background-repeat: no-repeat;
+    padding-inline-end: 21px;
+    border-radius: 6px;
+}
+.nav-file-title[data-new-file]:not(.is-active):hover {
+    background-color: rgba(255, 165, 0, 0.21);
+}
+
+/* ====== 文件夹计数徽章（替代 file-explorer-note-count）====== */
+.nav-folder-title[data-count]::after {
+    content: attr(data-count);
+    order: 2;
+    margin-left: auto;        /* 靠右对齐 */
+    margin-right: 6px;
+    min-width: 18px;
+    height: 18px;
+    line-height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: rgba(91,141,239,0.1);
+    color: #5b8def;
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+    transition: background 100ms ease-in-out;
+    display: var(--laofan-count-display, inline-flex);
+    align-items: center;
+    justify-content: center;
+}
+.nav-folder-title[data-count]:hover::after {
+    background: rgba(91,141,239,0.18);
+}
+/* 展开的文件夹默认隐藏计数（可通过设置覆盖） */
+body:not(.laofan-show-all-count) .nav-folder:not(.is-collapsed) > .nav-folder-title[data-count]::after {
+    opacity: 0;
+}
+/* 无背景样式：只显示文字颜色，与文件名同色 */
+body.laofan-count-no-bg .nav-folder-title[data-count]::after {
+    background: transparent;
+    color: var(--nav-item-color);
+    border-radius: 0;
+    padding: 0;
+    min-width: auto;
+    height: auto;
+    line-height: inherit;
+}
+body.laofan-count-no-bg .nav-folder-title[data-count]:hover::after {
+    background: transparent;
+}
+
+/* ====== 文件清理 Modal（替代 file-cleaner-redux）====== */
+.laofan-cleanup-modal {
+    --cleanup-padding: 16px;
+}
+.laofan-cleanup-container {
+    padding: 0 var(--cleanup-padding) var(--cleanup-padding);
+    min-height: 300px;
+    max-height: 500px;
+    display: flex;
+    flex-direction: column;
+}
+.laofan-cleanup-scan-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 10px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: background 0.2s;
+}
+.laofan-cleanup-scan-btn:hover { background: #2563eb; }
+.laofan-cleanup-scan-btn:disabled { background: #94a3b8; cursor: wait; }
+.laofan-cleanup-results {
+    flex: 1;
+    overflow-y: auto;
+}
+.laofan-cleanup-placeholder,
+.laofan-cleanup-loading,
+.laofan-cleanup-clean {
+    padding: 20px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+}
+.laofan-cleanup-error {
+    padding: 20px;
+    color: #ef4444;
+    font-size: 14px;
+}
+.laofan-cleanup-summary {
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.laofan-cleanup-section {
+    margin-bottom: 12px;
+}
+.laofan-cleanup-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+.laofan-cleanup-title-row .laofan-cleanup-select-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 8px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+    color: #475569;
+    margin-bottom: 0;
+}
+.laofan-cleanup-title-row .laofan-cleanup-select-all:hover {
+    background: #e2e8f0;
+}
+.laofan-cleanup-section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #3b82f6;
+}
+.laofan-cleanup-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+}
+.laofan-cleanup-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.1s;
+    border-bottom: 1px solid #f1f5f9;
+}
+.laofan-cleanup-item:last-child { border-bottom: none; }
+.laofan-cleanup-item:hover { background: #f1f5f9; }
+.laofan-cleanup-checkbox {
+    flex-shrink: 0;
+    font-size: 14px;
+    width: 20px;
+    text-align: center;
+}
+.laofan-cleanup-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #1e293b;
+}
+.laofan-cleanup-size {
+    flex-shrink: 0;
+    color: #94a3b8;
+    font-size: 11px;
+}
+.laofan-cleanup-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 12px;
+}
+.laofan-cleanup-footer .mod-warning {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    background: #ef4444;
+    color: white;
+}
+.laofan-cleanup-footer .mod-warning:hover { background: #dc2626; }
+.laofan-cleanup-footer .mod-warning:disabled { background: #94a3b8; cursor: wait; }
+.laofan-cleanup-status {
+    font-size: 12px;
+    color: #94a3b8;
+}
+.laofan-cleanup-confirm-btns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+.laofan-cleanup-confirm-btns button {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+}
+.laofan-cleanup-clickable {
+    color: var(--text-accent);
+    cursor: pointer;
+    text-decoration: none;
+}
+.laofan-cleanup-clickable:hover {
+    text-decoration: underline;
+}
+/* 设置页 textarea */
+.laofan-setting-textarea {
+    width: 100%;
+    min-height: 80px;
+    margin-top: 6px;
+    padding: 8px;
+    font-size: 13px;
+    font-family: var(--font-monospace);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    background: var(--background-primary);
+    color: var(--text-normal);
+    resize: vertical;
+}
+.laofan-setting-textarea:focus {
+    border-color: var(--text-accent);
+    outline: none;
+}
+/* 排除文件夹 chip 标签 */
+.laofan-exclude-folders-container {
+    margin-top: 8px;
+    margin-bottom: 12px;
+}
+.laofan-exclude-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+.laofan-exclude-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    background: rgba(139, 92, 246, 0.12);
+    color: var(--text-accent);
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+.laofan-exclude-chip-remove {
+    cursor: pointer;
+    font-size: 14px;
+    opacity: 0.5;
+    transition: opacity 0.15s;
+    margin-left: 2px;
+}
+.laofan-exclude-chip-remove:hover {
+    opacity: 1;
+}
+.laofan-exclude-search-wrap {
+    position: relative;
+}
+.laofan-exclude-search-input {
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 13px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    background: var(--background-primary);
+    color: var(--text-normal);
+}
+.laofan-exclude-search-input:focus {
+    border-color: var(--text-accent);
+    outline: none;
+}
+.laofan-exclude-dropdown {
+    position: absolute;
+    z-index: 100;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    margin-top: 2px;
+}
+.laofan-exclude-option {
+    padding: 6px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--text-normal);
+}
+.laofan-exclude-option:hover {
+    background: var(--background-modifier-hover);
+}
+
+/* 清理列表中的排除按钮 */
+.laofan-cleanup-exclude-btn {
+    flex-shrink: 0;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-size: 12px;
+    opacity: 0.5;
+    transition: opacity 0.15s;
+    margin-left: 4px;
+}
+.laofan-cleanup-exclude-btn:hover {
+    opacity: 1;
+    background: #fef2f2;
+}
+
+/* ============================================================
+   知识仪表盘 - 浅色/深色自适应
+   ============================================================ */
+.laofan-dashboard-container {
+    padding: 8px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.laofan-dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.laofan-dashboard-card {
+    background: var(--background-secondary-alt);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 14px 12px;
+    text-align: center;
+    transition: transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.laofan-dashboard-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.laofan-dashboard-card-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.laofan-dashboard-card-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-normal);
+}
+
+.laofan-dashboard-card-sub {
+    font-size: 12px;
+    color: var(--text-faint);
+    margin-top: 4px;
+}
+
+.laofan-dashboard-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-normal);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.laofan-dashboard-heatmap {
+    overflow-x: auto;
+    padding: 4px 0;
+    position: relative;
+}
+
+.laofan-heatmap-table {
+    border-collapse: collapse;
+    border-spacing: 2px;
+}
+
+.laofan-heatmap-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    padding: 1px 4px;
+    width: 20px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.laofan-heatmap-cell {
+    width: 13px;
+    height: 13px;
+    padding: 1px;
+    border-radius: 2px;
+}
+
+.laofan-heatmap-month-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    height: 18px;
+    vertical-align: bottom;
+}
+
+/* 自定义 tooltip */
+.laofan-heatmap-tooltip {
+    position: absolute;
+    z-index: 100;
+    background: var(--background-primary-alt);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 12px;
+    color: var(--text-normal);
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    line-height: 1.4;
+}
+
+.laofan-heatmap-level-0 {
+    background: var(--background-secondary);
+    opacity: 0.5;
+}
+
+.laofan-heatmap-level-1 {
+    background: color-mix(in srgb, var(--interactive-accent) 20%, var(--background-secondary));
+}
+
+.laofan-heatmap-level-2 {
+    background: color-mix(in srgb, var(--interactive-accent) 40%, var(--background-secondary));
+}
+
+.laofan-heatmap-level-3 {
+    background: color-mix(in srgb, var(--interactive-accent) 60%, var(--background-secondary));
+}
+
+.laofan-heatmap-level-4 {
+    background: var(--interactive-accent);
+    opacity: 0.85;
+}
+
+.laofan-heatmap-legend {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--text-muted);
+    justify-content: flex-end;
+}
+
+.laofan-dashboard-insights {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.laofan-dashboard-insight-card {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--background-secondary-alt);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.laofan-dashboard-insight-icon {
+    font-size: 28px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.laofan-dashboard-insight-body {
+    flex: 1;
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+.laofan-dashboard-insight-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-normal);
+    margin-bottom: 4px;
+}
+
+.laofan-dashboard-insight-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-accent);
+    margin-bottom: 4px;
+}
+
+.laofan-dashboard-insight-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* 插件列表横条 */
+.laofan-dashboard-pluginbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: var(--background-secondary-alt);
+    border-radius: 8px;
+}
+.laofan-dashboard-pluginbar-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-normal);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.laofan-dashboard-pluginbar-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+.laofan-dashboard-pluginbar-tag {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--background-modifier-hover);
+    padding: 1px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.laofan-dashboard-pluginbar-tag:hover {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+}
+
+.laofan-dashboard-insight-folder {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-family: var(--font-monospace);
+    padding: 2px 0;
+}
+
+/* 标签云 */
+.laofan-dashboard-tagcloud {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3px 4px;
+    margin-top: 2px;
+}
+
+.laofan-dashboard-tag {
+    font-size: 11px;
+    color: var(--text-accent);
+    background: var(--tag-background, var(--background-modifier-hover));
+    padding: 0 5px;
+    border-radius: 3px;
+    white-space: nowrap;
+    line-height: 1.6;
+    cursor: pointer;
+    transition: transform 0.1s ease, filter 0.1s ease;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.laofan-dashboard-tag:hover {
+    transform: scale(1.05);
+    filter: brightness(1.15);
+}
+
+/* 最近修改列表 */
+.laofan-dashboard-recent-list {
+    margin-top: 4px;
+    max-height: 240px;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.laofan-dashboard-recent-list::-webkit-scrollbar {
+    display: none;
+}
+
+.laofan-dashboard-recent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 0;
+    border-bottom: 1px solid var(--border-color);
+    gap: 8px;
+}
+
+.laofan-dashboard-recent-item:last-child {
+    border-bottom: none;
+}
+
+.laofan-dashboard-clickable {
+    cursor: pointer;
+    border-radius: 3px;
+    padding: 2px 3px !important;
+    margin: 0 -3px;
+    transition: background 0.1s ease;
+}
+
+.laofan-dashboard-clickable:hover {
+    background: var(--background-modifier-hover);
+}
+
+.laofan-dashboard-recent-name {
+    font-size: 13px;
+    color: var(--text-normal);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.laofan-dashboard-recent-time {
+    font-size: 11px;
+    color: var(--text-faint);
+    flex-shrink: 0;
+}
+
+/* 写作时段分布 */
+.laofan-dashboard-time-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-size: 12px;
+}
+.laofan-dashboard-time-label {
+    width: 90px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+}
+.laofan-dashboard-time-bar-wrap {
+    flex: 1;
+    height: 14px;
+    background: var(--background-modifier-hover);
+    border-radius: 7px;
+    overflow: hidden;
+}
+.laofan-dashboard-time-bar {
+    height: 100%;
+    border-radius: 7px;
+    transition: width 0.3s ease;
+    min-width: 2px;
+}
+.laofan-dashboard-time-pct {
+    min-width: 60px;
+    text-align: right;
+    font-size: 11px;
+    color: var(--text-faint);
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+ @media (max-width: 600px) {
+    .laofan-dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .laofan-dashboard-insights {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 清理恢复的文件 */
+
+/* ====== 批量打标签弹窗 ====== */
+.laofan-batchtag-label {
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+}
+.laofan-batchtag-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid var(--background-modifier-border);
+    border-radius: 6px;
+    font-size: 14px;
+    background: var(--background-primary);
+    color: var(--text-normal);
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+.laofan-batchtag-quick-label {
+    font-size: 12px;
+    color: var(--text-faint);
+    margin-bottom: 6px;
+}
+.laofan-batchtag-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 14px;
+}
+.laofan-batchtag-quick-btn {
+    font-size: 12px;
+    padding: 3px 10px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 12px;
+    background: var(--background-primary);
+    color: var(--text-accent);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+.laofan-batchtag-quick-btn:hover {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+    border-color: var(--interactive-accent);
+}
+.laofan-batchtag-btns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 4px;
+}
+.laofan-batchtag-confirm {
+    background: var(--interactive-accent) !important;
+    color: var(--text-on-accent) !important;
+}
+.laofan-batchtag-confirm:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* ---- 抖音后端集成 ---- */
+.laofan-douyin-modal-status {
+    font-size: 12px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    background: var(--background-modifier-hover);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.laofan-douyin-modal-status.is-disconnected {
+    color: var(--text-warning);
+}
+.douyin-status-link {
+    color: var(--text-accent);
+    text-decoration: underline;
+    cursor: pointer;
+}
+.douyin-status-link:hover {
+    color: var(--interactive-accent-hover);
+}
+.douyin-settings-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 8px 0;
+    padding: 8px 12px;
+    background: var(--background-modifier-hover);
+    border-radius: 6px;
+}
+.douyin-settings-status {
+    font-size: 13px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    background: var(--background-modifier-success);
+    color: var(--text-success);
+    font-weight: 500;
+}
+.douyin-settings-status.is-disconnected {
+    background: var(--background-modifier-error-rgb);
+    color: var(--text-warning);
+}
+
+/* ---- 抖音按钮和进度条 ---- */
+.douyin-modal-footer {
+    display: flex;
+    gap: 8px;
+    margin: 8px 0;
+    justify-content: flex-end;
+}
+.douyin-btn-cancel {
+    padding: 8px 16px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    background: var(--background-secondary);
+    color: var(--text-normal);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.douyin-btn-cancel:hover {
+    background: var(--background-modifier-hover);
+}
+.douyin-btn-secondary {
+    padding: 8px 16px;
+    border: 1px solid var(--interactive-accent);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--interactive-accent);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.douyin-btn-secondary:hover {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+}
+.douyin-btn-primary {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.douyin-btn-primary:hover {
+    opacity: 0.9;
+}
+.laofan-douyin-progress {
+    margin: 8px 0;
+    padding: 10px 14px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    background: var(--background-secondary);
+    max-height: 200px;
+    overflow-y: auto;
+}
+.laofan-douyin-progress-step {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-normal);
+}
+.laofan-douyin-progress-step:first-child {
+    font-weight: 500;
+}
+
+/* ---- 快捷键设置 ---- */
+.laofan-shortcut-search-row {
+    position: relative;
+    margin-bottom: 12px;
+}
+.laofan-shortcut-search-input {
+    width: 100%;
+    padding: 8px 32px 8px 12px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    background: var(--background-primary);
+    color: var(--text-normal);
+    font-size: 14px;
+    box-sizing: border-box;
+}
+.laofan-shortcut-search-input:focus {
+    outline: none;
+    border-color: var(--interactive-accent);
+}
+.laofan-shortcut-clear-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 14px;
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+.laofan-shortcut-clear-btn:hover {
+    color: var(--text-normal);
+    background: var(--background-modifier-hover);
+}
+.laofan-shortcut-info {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    padding: 6px 0;
+}
+.laofan-shortcut-list {
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.laofan-shortcut-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--background-modifier-border);
+    gap: 12px;
+    transition: background 0.15s;
+}
+.laofan-shortcut-item:last-child {
+    border-bottom: none;
+}
+.laofan-shortcut-item:hover {
+    background: var(--background-modifier-hover);
+}
+.laofan-shortcut-item-info {
+    flex: 1;
+    min-width: 0;
+}
+.laofan-shortcut-item-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-normal);
+}
+.laofan-shortcut-hotkey-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.laofan-shortcut-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    background: var(--background-primary);
+    font-size: 12px;
+    font-family: var(--font-monospace);
+    color: var(--text-normal);
+    line-height: 1.4;
+}
+.laofan-shortcut-none {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+}
+.laofan-shortcut-set-btn {
+    padding: 4px 10px;
+    border: 1px solid var(--interactive-accent);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--interactive-accent);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+.laofan-shortcut-set-btn:hover {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+}
+.laofan-shortcut-sort-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex-shrink: 0;
+}
+.laofan-shortcut-sort-btns button {
+    padding: 2px 6px;
+    font-size: 11px;
+    line-height: 1;
+    min-width: 24px;
+    text-align: center;
+}
+.laofan-shortcut-sort-btns button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+.laofan-shortcut-empty {
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* ===== AI 生成标识徽章 ===== */
+.nav-file-title .laofan-ai-badge {
+    flex: 0 0 auto;
+    margin-left: 6px;
+    padding: 0 4px;
+    border-radius: 4px;
+    font-size: 9px;
+    line-height: 14px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    color: #7c5cff;
+    background: rgba(124, 92, 255, .14);
+}
+.nav-file-title.is-active .laofan-ai-badge {
+    color: #fff;
+    background: #7c5cff;
+}
+/* 卡片视图 */
+.laofan-note-title .laofan-ai-badge {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 6px;
+    padding: 0 4px;
+    border-radius: 4px;
+    font-size: 10px;
+    line-height: 15px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    color: #7c5cff;
+    background: rgba(124, 92, 255, .14);
+}
+.laofan-note-item-selected .laofan-note-title .laofan-ai-badge,
+.laofan-note-item-active .laofan-note-title .laofan-ai-badge {
+    color: #fff;
+    background: #7c5cff;
+}
+/* 文件树文件夹行 */
+.nav-folder-title .laofan-ai-badge {
+    flex: 0 0 auto;
+    margin-left: 4px;
+    padding: 0 2px;
+    border-radius: 4px;
+    font-size: 9px;
+    line-height: 14px;
+    letter-spacing: .3px;
+    color: var(--text-faint);
+    background: transparent;
+    font-weight: 500;
+}
+.nav-folder-title .laofan-ai-badge::before {
+    content: "🤖";
+    margin-right: 1px;
+    font-size: 9px;
+}
+/* HTML 列表行 */
+.laofan-html-list-row .laofan-ai-badge {
+    flex: 0 0 auto;
+    margin-left: 6px;
+    padding: 0 4px;
+    border-radius: 4px;
+    font-size: 9px;
+    line-height: 14px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    color: #7c5cff;
+    background: rgba(124, 92, 255, .14);
 }
 
